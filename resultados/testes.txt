@@ -1,0 +1,128 @@
+##### CONFIRMATORIA - videos: video02, video06, video09, video12
+== Objetos por video e classe
+classe   bottle  bucket  pool  puddle  tire  watertank  All
+video                                                      
+video02       7       2     1       0     6          0   16
+video06       1       6     5       0     6          1   19
+video09       0       3     1       2     2         39   47
+video12       0       2     2       0     7          3   14
+All           8      13     9       2    21         43   96
+
+== Tracks curtos (< 10 frames): 0
+
+== Regra da altitude: garrafas a 40 m = 0 (N minimo = 10)
+   -> analise: estratificada, alfa = 0,025 por estrato
+
+===== Estrato 15-16 m: garrafa n=8, demais n=27
+         count    mean     std     min     25%     50%     75%     max
+grupo                                                                 
+demais    27.0  0.3216  0.8820  0.0263  0.0938  0.1267  0.1798  4.6981
+garrafa    8.0  0.0231  0.0138  0.0104  0.0135  0.0168  0.0297  0.0467
+   Teste ALTERNATIVO (permutacao, n<10) e o confirmatorio
+   Dif. medianas (garrafa - demais) = -0.1098 p.p.; IC95% bootstrap [-0.1399; -0.0797]
+   Permutacao unilateral: p = 0.00010
+   Mann-Whitney unilateral: U = 6, p = 0.000001
+   Delta de Cliff = -0.944; IC95% bootstrap [-1.0000; -0.8148]
+   Decisao (alfa = 0.025): rejeita H0
+
+===== Estrato 40 m: garrafa n=0, demais n=61
+   Sem garrafas: teste nao aplicavel.
+
+===== EXPLORATORIO
+Kruskal-Wallis entre classes (todos os videos, excluindo classes com < 3 objetos):
+   classes=['watertank', 'tire', 'bucket', 'pool', 'bottle'], H = 44.82, p = 4.32e-09
+classe
+bottle       0.0168
+bucket       0.0426
+pool         0.0955
+tire         0.1066
+watertank    0.2104
+puddle       0.3484
+Name: area_rel_pct, dtype: float64
+   Garrafa em 1536x864: ~12.6 x 18.4 px (mediana)
+   Garrafa em 640x640 (premissa: esticado): ~5.2 x 13.6 px (mediana)
+
+
+##### EXPLORATORIA - BASE AMPLIADA (fora do protocolo; sem decisao sobre H0)
+   Videos acrescentados: video01, video03, video04, video05, video07, video08, video10, video11, video13
+== Objetos por video e classe
+classe   bottle  bucket  pool  puddle  tire  watertank   All
+video                                                       
+video01       9       2     1       0     6          0    18
+video02       7       2     1       0     6          0    16
+video03       0       1     0       0     0         27    28
+video04       9       3     3       0     7          0    22
+video05       8       4     4       0    10          0    26
+video06       1       6     5       0     6          1    19
+video07       7       4     3       1     7          0    22
+video08      11       1     1       0     6          0    19
+video09       0       3     1       2     2         39    47
+video10       5      28     5       0    48        313   399
+video11       3      10     8       0    27        332   380
+video12       0       2     2       0     7          3    14
+video13       2       2     2       0     7          0    13
+All          62      68    36       3   139        715  1023
+
+== Garrafas por video (concentracao em poucos videos = confusao com a cena):
+video
+video08    11
+video01     9
+video04     9
+video05     8
+video02     7
+video07     7
+video10     5
+video11     3
+video13     2
+video06     1
+
+===== Estrato 10 m (videos: video01, video05, video08): garrafa n=28, demais n=35
+         count    mean     std     min     25%     50%     75%     max
+grupo                                                                 
+demais    35.0  0.3566  0.2246  0.0719  0.2577  0.3671  0.4312  1.3449
+garrafa   28.0  0.0383  0.0170  0.0178  0.0277  0.0318  0.0445  0.0911
+   Dif. medianas (garrafa - demais) = -0.3353 p.p.; IC95% bootstrap [-0.3839; -0.2823]
+   Permutacao unilateral: p = 0.00010
+   Mann-Whitney unilateral: U = 5, p = 0.000000
+   Delta de Cliff = -0.990; IC95% bootstrap [-1.0000; -0.9592]
+
+===== Estrato 15-16 m (videos: video02, video04, video06): garrafa n=17, demais n=40
+         count    mean     std     min     25%     50%     75%     max
+grupo                                                                 
+demais    40.0  0.2684  0.7277  0.0263  0.0946  0.1392  0.1735  4.6981
+garrafa   17.0  0.0211  0.0112  0.0104  0.0134  0.0157  0.0258  0.0467
+   Dif. medianas (garrafa - demais) = -0.1235 p.p.; IC95% bootstrap [-0.1372; -0.0943]
+   Permutacao unilateral: p = 0.00010
+   Mann-Whitney unilateral: U = 14, p = 0.000000
+   Delta de Cliff = -0.959; IC95% bootstrap [-1.0000; -0.8882]
+
+===== Estrato 20 m (videos: video07): garrafa n=7, demais n=15
+         count   mean     std     min     25%    50%     75%     max
+grupo                                                               
+demais    15.0  0.091  0.0625  0.0187  0.0655  0.083  0.0952  0.2808
+garrafa    7.0  0.014  0.0056  0.0087  0.0098  0.013  0.0164  0.0239
+   Dif. medianas (garrafa - demais) = -0.0700 p.p.; IC95% bootstrap [-0.0838; -0.0485]
+   Permutacao unilateral: p = 0.00130
+   Mann-Whitney unilateral: U = 3, p = 0.000041
+   Delta de Cliff = -0.943; IC95% bootstrap [-1.0000; -0.7714]
+
+===== Estrato 40 m (videos: video03, video09, video10, video11, video12, video13): garrafa n=10, demais n=871
+         count    mean     std     min     25%     50%     75%     max
+grupo                                                                 
+demais   871.0  0.1895  0.1386  0.0033  0.1278  0.1905  0.2358  1.7985
+garrafa   10.0  0.0154  0.0088  0.0033  0.0067  0.0176  0.0223  0.0264
+   Dif. medianas (garrafa - demais) = -0.1729 p.p.; IC95% bootstrap [-0.1864; -0.1640]
+   Permutacao unilateral: p = 0.00010
+   Mann-Whitney unilateral: U = 399, p = 0.000000
+   Delta de Cliff = -0.908; IC95% bootstrap [-0.9584; -0.8521]
+
+Kruskal-Wallis entre classes (base ampliada, excluindo classes com < 3 objetos):
+   classes=['watertank', 'tire', 'bucket', 'bottle', 'pool', 'puddle'], H = 393.92, p = 6.06e-83
+classe
+bottle       0.0240
+tire         0.0277
+bucket       0.0316
+watertank    0.2019
+puddle       0.2307
+pool         0.3363
+Name: area_rel_pct, dtype: float64
