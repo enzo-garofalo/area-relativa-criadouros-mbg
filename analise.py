@@ -77,6 +77,29 @@ def imprimir(r):
     print(f'   Delta de Cliff = {r["d"]:.3f}; IC95% bootstrap [{np.percentile(r["bd"],2.5):.4f}; {np.percentile(r["bd"],97.5):.4f}]')
 
 
+def vargha_g1(a, b, u):
+    print(f'   A de Vargha-Delaney = U/(n1*n2) = {u.statistic / (len(a) * len(b)):.3f}')
+    print(f'   Assimetria g1: garrafa = {stats.skew(a):.2f}; demais = {stats.skew(b):.2f}')
+
+
+nomes_pt = {'bottle': 'garrafa', 'bucket': 'balde', 'pool': 'piscina', 'tire': 'pneu',
+            'watertank': "caixa d'agua", 'puddle': 'poca'}
+
+
+def tabela(d, col, nome):
+    """n e mediana da area relativa por classe x estrato, mais a linha 'demais (total)'."""
+    t = d.groupby(['classe', col]).area_rel_pct.agg(n='size', mediana='median').unstack(col)
+    tot = d[d.grupo == 'demais'].groupby(col).area_rel_pct.agg(n='size', mediana='median')
+    t.loc['demais (total)'] = tot.unstack()
+    ordem = d.groupby(col).altitude_m.min().sort_values().index
+    t = t[[(m, e) for e in ordem for m in ('n', 'mediana')]]
+    t.columns = [f'{m} {e}' for m, e in t.columns]
+    t.index = [nomes_pt.get(c, c) for c in t.index]
+    t[[c for c in t.columns if c.startswith('n ')]] = t[[c for c in t.columns if c.startswith('n ')]].astype('Int64')
+    t.to_csv(os.path.join(out, nome), float_format='%.4f')
+    print(f'\n== {nome} (n e mediana da area relativa, % do quadro):'); print(t.round(3).to_string())
+
+
 def kruskal(d):
     ok = d.classe.value_counts(); ok = ok[ok >= 3].index
     kw = stats.kruskal(*[d[d.classe == c].area_rel_pct for c in ok]); print(f'   classes={list(ok)}, H = {kw.statistic:.2f}, p = {kw.pvalue:.2e}')
@@ -105,13 +128,17 @@ for e in estratos:
     usa_alt = min(len(a), len(b)) < 10
     print(f'   Teste {"ALTERNATIVO (permutacao, n<10)" if usa_alt else "principal (Mann-Whitney)"} e o confirmatorio')
     imprimir(r)
+    vargha_g1(a, b, r['u'])
     pc = r['p_perm'] if usa_alt else r['u'].pvalue
     print(f'   Decisao (alfa = {alpha}): {"rejeita H0" if pc < alpha else "nao rejeita H0"}')
+
+tabela(dc, 'estrato', 'tabela1.csv')
 
 print('\n===== EXPLORATORIO')
 print('Kruskal-Wallis entre classes (todos os videos, excluindo classes com < 3 objetos):')
 kruskal(dc)
 bt = dc[dc.grupo == 'garrafa']
+print(f'   Garrafa no quadro original: ~{np.median(bt.larg_px):.1f} x {np.median(bt.alt_px):.1f} px (mediana)')
 for wf, hf, nome in [(1536, 864, '1536x864'), (640, 640, '640x640 (premissa: esticado)')]:
     print(f'   Garrafa em {nome}: ~{np.median(bt.larg_px * wf / bt.W):.1f} x {np.median(bt.alt_px * hf / bt.H):.1f} px (mediana)')
 
@@ -132,6 +159,7 @@ else:
         print(f'\n===== Estrato {e} (videos: {", ".join(sorted(s.video.unique()))}): garrafa n={len(a)}, demais n={len(b)}')
         if len(a) == 0 or len(b) == 0: print('   Um dos grupos esta vazio: comparacao nao aplicavel.'); continue
         print(s.groupby('grupo').area_rel_pct.describe(percentiles=[.25, .5, .75]).round(4))
-        imprimir(comparar(a, b, rng_amp))
+        r = comparar(a, b, rng_amp); imprimir(r); vargha_g1(a, b, r['u'])
+    tabela(df, 'estrato_ampliada', 'tabela1_ampliada.csv')
     print('\nKruskal-Wallis entre classes (base ampliada, excluindo classes com < 3 objetos):')
     kruskal(df)

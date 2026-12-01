@@ -23,10 +23,22 @@ garrafa    8.0  0.0231  0.0138  0.0104  0.0135  0.0168  0.0297  0.0467
    Permutacao unilateral: p = 0.00010
    Mann-Whitney unilateral: U = 6, p = 0.000001
    Delta de Cliff = -0.944; IC95% bootstrap [-1.0000; -0.8148]
+   A de Vargha-Delaney = U/(n1*n2) = 0.028
+   Assimetria g1: garrafa = 0.87; demais = 4.78
    Decisao (alfa = 0.025): rejeita H0
 
 ===== Estrato 40 m: garrafa n=0, demais n=61
    Sem garrafas: teste nao aplicavel.
+
+== tabela1.csv (n e mediana da area relativa, % do quadro):
+                n 15-16 m  mediana 15-16 m  n 40 m  mediana 40 m
+garrafa                 8            0.017    <NA>           NaN
+balde                   8            0.054       5         0.014
+piscina                 6            0.169       3         0.024
+poca                 <NA>              NaN       2         0.348
+pneu                   12            0.132       9         0.019
+caixa d'agua            1            4.698      42         0.210
+demais (total)         27            0.127      61         0.148
 
 ===== EXPLORATORIO
 Kruskal-Wallis entre classes (todos os videos, excluindo classes com < 3 objetos):
@@ -39,6 +51,7 @@ tire         0.1066
 watertank    0.2104
 puddle       0.3484
 Name: area_rel_pct, dtype: float64
+   Garrafa no quadro original: ~31.5 x 46.0 px (mediana)
    Garrafa em 1536x864: ~12.6 x 18.4 px (mediana)
    Garrafa em 640x640 (premissa: esticado): ~5.2 x 13.6 px (mediana)
 
@@ -85,6 +98,8 @@ garrafa   28.0  0.0383  0.0170  0.0178  0.0277  0.0318  0.0445  0.0911
    Permutacao unilateral: p = 0.00010
    Mann-Whitney unilateral: U = 5, p = 0.000000
    Delta de Cliff = -0.990; IC95% bootstrap [-1.0000; -0.9592]
+   A de Vargha-Delaney = U/(n1*n2) = 0.005
+   Assimetria g1: garrafa = 1.41; demais = 2.24
 
 ===== Estrato 15-16 m (videos: video02, video04, video06): garrafa n=17, demais n=40
          count    mean     std     min     25%     50%     75%     max
@@ -95,6 +110,8 @@ garrafa   17.0  0.0211  0.0112  0.0104  0.0134  0.0157  0.0258  0.0467
    Permutacao unilateral: p = 0.00010
    Mann-Whitney unilateral: U = 14, p = 0.000000
    Delta de Cliff = -0.959; IC95% bootstrap [-1.0000; -0.8882]
+   A de Vargha-Delaney = U/(n1*n2) = 0.021
+   Assimetria g1: garrafa = 1.19; demais = 5.85
 
 ===== Estrato 20 m (videos: video07): garrafa n=7, demais n=15
          count   mean     std     min     25%    50%     75%     max
@@ -105,6 +122,8 @@ garrafa    7.0  0.014  0.0056  0.0087  0.0098  0.013  0.0164  0.0239
    Permutacao unilateral: p = 0.00130
    Mann-Whitney unilateral: U = 3, p = 0.000041
    Delta de Cliff = -0.943; IC95% bootstrap [-1.0000; -0.7714]
+   A de Vargha-Delaney = U/(n1*n2) = 0.029
+   Assimetria g1: garrafa = 0.80; demais = 1.88
 
 ===== Estrato 40 m (videos: video03, video09, video10, video11, video12, video13): garrafa n=10, demais n=871
          count    mean     std     min     25%     50%     75%     max
@@ -115,6 +134,18 @@ garrafa   10.0  0.0154  0.0088  0.0033  0.0067  0.0176  0.0223  0.0264
    Permutacao unilateral: p = 0.00010
    Mann-Whitney unilateral: U = 399, p = 0.000000
    Delta de Cliff = -0.908; IC95% bootstrap [-0.9584; -0.8521]
+   A de Vargha-Delaney = U/(n1*n2) = 0.046
+   Assimetria g1: garrafa = -0.40; demais = 4.48
+
+== tabela1_ampliada.csv (n e mediana da area relativa, % do quadro):
+                n 10 m  mediana 10 m  n 15-16 m  mediana 15-16 m  n 20 m  mediana 20 m  n 40 m  mediana 40 m
+garrafa             28         0.032         17            0.016       7         0.013      10         0.018
+balde                7         0.081         11            0.046       4         0.030      46         0.022
+piscina              6         0.466          9            0.177       3         0.094      18         0.431
+poca              <NA>           NaN       <NA>              NaN       1         0.154       2         0.348
+pneu                22         0.387         19            0.140       7         0.083      91         0.022
+caixa d'agua      <NA>           NaN          1            4.698    <NA>           NaN     714         0.202
+demais (total)      35         0.367         40            0.139      15         0.083     871         0.190
 
 Kruskal-Wallis entre classes (base ampliada, excluindo classes com < 3 objetos):
    classes=['watertank', 'tire', 'bucket', 'bottle', 'pool', 'puddle'], H = 393.92, p = 6.06e-83
