@@ -13,6 +13,10 @@ All           8      13     9       2    21         43   96
 == Regra da altitude: garrafas a 40 m = 0 (N minimo = 10)
    -> analise: estratificada, alfa = 0,025 por estrato
 
+== Normalidade (Shapiro-Wilk), estrato 15-16 m (complementar, fora do protocolo)
+   garrafa: n = 8, W = 0.830, p = 5.88e-02, assimetria g1 = 0.87
+   demais: n = 27, W = 0.287, p = 2.05e-10, assimetria g1 = 4.78
+
 ===== Estrato 15-16 m: garrafa n=8, demais n=27
          count    mean     std     min     25%     50%     75%     max
 grupo                                                                 
@@ -40,6 +44,15 @@ pneu                   12            0.132       9         0.019
 caixa d'agua            1            4.698      42         0.210
 demais (total)         27            0.127      61         0.148
 
+===== POST HOC (exploratorio, fora do protocolo): garrafa x cada classe, Mann-Whitney unilateral, Holm
+
+== Estrato 15-16 m (confirmatorio)
+   Fora do post hoc (n < 3): caixa d'agua (n=1)
+ classe  n_garrafa  n_classe  mediana_garrafa  mediana_classe U      A       p  p_holm garrafa_menor
+   pneu          8        12           0.0168          0.1323 0 0.0000 7.9e-06 2.4e-05           sim
+  balde          8         8           0.0168          0.0535 6 0.0938 2.3e-03 2.3e-03           sim
+piscina          8         6           0.0168          0.1686 0 0.0000 3.3e-04 6.7e-04           sim
+
 ===== EXPLORATORIO
 Kruskal-Wallis entre classes (todos os videos, excluindo classes com < 3 objetos):
    classes=['watertank', 'tire', 'bucket', 'pool', 'bottle'], H = 44.82, p = 4.32e-09
@@ -50,7 +63,6 @@ pool         0.0955
 tire         0.1066
 watertank    0.2104
 puddle       0.3484
-Name: area_rel_pct, dtype: float64
    Garrafa no quadro original: ~31.5 x 46.0 px (mediana)
    Garrafa em 1536x864: ~12.6 x 18.4 px (mediana)
    Garrafa em 640x640 (premissa: esticado): ~5.2 x 13.6 px (mediana)
@@ -100,6 +112,11 @@ garrafa   28.0  0.0383  0.0170  0.0178  0.0277  0.0318  0.0445  0.0911
    Delta de Cliff = -0.990; IC95% bootstrap [-1.0000; -0.9592]
    A de Vargha-Delaney = U/(n1*n2) = 0.005
    Assimetria g1: garrafa = 1.41; demais = 2.24
+   Post hoc (garrafa x cada classe, Mann-Whitney unilateral, Holm, alfa = 0,025):
+ classe  n_garrafa  n_classe  mediana_garrafa  mediana_classe U      A       p  p_holm garrafa_menor
+   pneu         28        22           0.0318          0.3871 0 0.0000 9.3e-10 2.8e-09           sim
+  balde         28         7           0.0318          0.0806 5 0.0255 2.8e-06 2.8e-06           sim
+piscina         28         6           0.0318          0.4659 0 0.0000 7.4e-07 1.5e-06           sim
 
 ===== Estrato 15-16 m (videos: video02, video04, video06): garrafa n=17, demais n=40
          count    mean     std     min     25%     50%     75%     max
@@ -112,6 +129,12 @@ garrafa   17.0  0.0211  0.0112  0.0104  0.0134  0.0157  0.0258  0.0467
    Delta de Cliff = -0.959; IC95% bootstrap [-1.0000; -0.8882]
    A de Vargha-Delaney = U/(n1*n2) = 0.021
    Assimetria g1: garrafa = 1.19; demais = 5.85
+   Post hoc (garrafa x cada classe, Mann-Whitney unilateral, Holm, alfa = 0,025):
+   Fora do post hoc (n < 3): caixa d'agua (n=1)
+ classe  n_garrafa  n_classe  mediana_garrafa  mediana_classe  U      A       p  p_holm garrafa_menor
+   pneu         17        19           0.0157          0.1403  0 0.0000 1.7e-07 5.0e-07           sim
+  balde         17        11           0.0157          0.0458 14 0.0749 1.0e-04 1.0e-04           sim
+piscina         17         9           0.0157          0.1775  0 0.0000 2.1e-05 4.2e-05           sim
 
 ===== Estrato 20 m (videos: video07): garrafa n=7, demais n=15
          count   mean     std     min     25%    50%     75%     max
@@ -124,6 +147,12 @@ garrafa    7.0  0.014  0.0056  0.0087  0.0098  0.013  0.0164  0.0239
    Delta de Cliff = -0.943; IC95% bootstrap [-1.0000; -0.7714]
    A de Vargha-Delaney = U/(n1*n2) = 0.029
    Assimetria g1: garrafa = 0.80; demais = 1.88
+   Post hoc (garrafa x cada classe, Mann-Whitney unilateral, Holm, alfa = 0,025):
+   Fora do post hoc (n < 3): poca (n=1)
+ classe  n_garrafa  n_classe  mediana_garrafa  mediana_classe U      A       p  p_holm garrafa_menor
+   pneu          7         7           0.0130          0.0830 0 0.0000 2.9e-04 8.7e-04           sim
+  balde          7         4           0.0130          0.0304 3 0.1071 2.1e-02 2.1e-02           sim
+piscina          7         3           0.0130          0.0944 0 0.0000 8.3e-03 1.7e-02           sim
 
 ===== Estrato 40 m (videos: video03, video09, video10, video11, video12, video13): garrafa n=10, demais n=871
          count    mean     std     min     25%     50%     75%     max
@@ -136,6 +165,13 @@ garrafa   10.0  0.0154  0.0088  0.0033  0.0067  0.0176  0.0223  0.0264
    Delta de Cliff = -0.908; IC95% bootstrap [-0.9584; -0.8521]
    A de Vargha-Delaney = U/(n1*n2) = 0.046
    Assimetria g1: garrafa = -0.40; demais = 4.48
+   Post hoc (garrafa x cada classe, Mann-Whitney unilateral, Holm, alfa = 0,025):
+   Fora do post hoc (n < 3): poca (n=2)
+      classe  n_garrafa  n_classe  mediana_garrafa  mediana_classe   U      A       p  p_holm garrafa_menor
+caixa d'agua         10       714           0.0176          0.2017   1 0.0001 2.8e-08 1.1e-07           sim
+        pneu         10        91           0.0176          0.0223 244 0.2681 8.3e-03 1.7e-02           sim
+       balde         10        46           0.0176          0.0222 150 0.3261 4.4e-02 4.4e-02           nao
+     piscina         10        18           0.0176          0.4312   4 0.0222 2.1e-05 6.2e-05           sim
 
 == tabela1_ampliada.csv (n e mediana da area relativa, % do quadro):
                 n 10 m  mediana 10 m  n 15-16 m  mediana 15-16 m  n 20 m  mediana 20 m  n 40 m  mediana 40 m
@@ -156,4 +192,3 @@ bucket       0.0316
 watertank    0.2019
 puddle       0.2307
 pool         0.3363
-Name: area_rel_pct, dtype: float64
