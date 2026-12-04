@@ -1,0 +1,7 @@
+# Python 3.13. Versions as reported in the article (Section 3).
+numpy==2.5.*
+pandas==3.1.*
+scipy==1.18.*
+matplotlib==3.11.*
+# Only to execute analise.ipynb from the command line (version not reported in the article)
+jupyter

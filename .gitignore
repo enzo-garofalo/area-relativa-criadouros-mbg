@@ -224,3 +224,6 @@ __marimo__/
 
 # MBG data (no license stated on the source page; see README)
 dados/
+
+# Team video recordings (large .mp4 files; the final video is on YouTube)
+Video/
