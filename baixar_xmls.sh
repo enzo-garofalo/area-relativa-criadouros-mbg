@@ -5,7 +5,7 @@
 #        DEST=other/dir bash baixar_xmls.sh 02 06
 #
 # Each flight-mbgNN.tgz holds flight-mbgNN/ann/videoNN.xml followed by the video (.avi).
-# The XML comes first, so tar stops as soon as it is extracted (--occurrence=1) and the
+# The XML comes first, so tar stops as soon as it is extracted ($PARAR) and the
 # download is cut off without transferring the video. If a future archive puts the XML
 # after the video, it still works, but the whole file is downloaded.
 # The XML is written to stdout (-O), so nothing from the archive touches the filesystem
@@ -16,8 +16,13 @@ BASE=http://www02.smt.ufrj.br/~tvdigital/database/mosquito/data/001/tgz
 DEST="${DEST:-$(dirname "$0")/dados/brutos}"
 mkdir -p "$DEST"
 
-voos=("$@")
-[ ${#voos[@]} -eq 0 ] && mapfile -t voos < <(seq -w 1 13)
+# Stop reading the archive after the first match: --occurrence=1 in GNU tar (Linux, Git Bash),
+# -q (--fast-read) in bsdtar (macOS). TAR may point to another tar binary.
+TAR="${TAR:-tar}"
+if "$TAR" --version 2>/dev/null | grep -q 'GNU tar'; then PARAR="--occurrence=1"; else PARAR="-q"; fi
+
+# Without arguments: all flights. (No mapfile, so it also runs on bash 3.2, the macOS default.)
+if [ $# -gt 0 ]; then voos=("$@"); else voos=(01 02 03 04 05 06 07 08 09 10 11 12 13); fi
 
 falhas=()
 for v in "${voos[@]}"; do
@@ -30,7 +35,7 @@ for v in "${voos[@]}"; do
 
   tmp=$(mktemp "$alvo.part.XXXX")
   curl -sSfL "$BASE/flight-mbg$n.tgz" 2>/dev/null \
-    | tar -xzO --occurrence=1 "flight-mbg$n/ann/video$n.xml" > "$tmp" 2>/dev/null
+    | "$TAR" -xzO $PARAR "flight-mbg$n/ann/video$n.xml" > "$tmp" 2>/dev/null
 
   # Validate the content itself instead of exit codes: curl/gzip are killed on purpose
   # when tar stops early, so their non-zero status is expected.

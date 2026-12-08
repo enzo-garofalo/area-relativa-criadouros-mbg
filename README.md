@@ -5,7 +5,7 @@ Repositório de reprodutibilidade do projeto final de **Métodos de Computação
 **Autores:** Gabriel Medeia de Campos e Enzo Pampana Garofalo, Engenharia de Software, PUC-Campinas.
 
 - Artigo (versão final, v4): [`artigo_PT_v4.docx`](artigo_PT_v4.docx) (português) e [`artigo_EN_v4.docx`](artigo_EN_v4.docx) (inglês)
-- Vídeo da equipe (YouTube, não listado): [link do vídeo]
+- Vídeo da equipe (YouTube, não listado): https://youtu.be/gsL7erAfPZ0
 
 ---
 
@@ -71,7 +71,7 @@ Sendo η a mediana da área relativa por objeto:
 
 ## 4. Como reexecutar
 
-Requisitos: Python 3.13, e `bash` com `curl` e `tar` para baixar os dados (no Windows, use o Git Bash).
+Requisitos: Python 3.13 (as versões fixadas do NumPy exigem Python ≥ 3.12), e `bash` com `curl` e `tar` para baixar os dados (Linux, macOS ou, no Windows, Git Bash).
 
 ```bash
 # 1. Clonar o repositório
@@ -79,7 +79,7 @@ git clone https://github.com/enzo-garofalo/area-relativa-criadouros-mbg.git
 cd area-relativa-criadouros-mbg
 
 # 2. Criar o ambiente e instalar as dependências
-python3.13 -m venv .venv
+python3.13 -m venv .venv          # Windows: py -3.13 -m venv .venv
 source .venv/bin/activate          # Windows (Git Bash): source .venv/Scripts/activate
 pip install -r requirements.txt
 
