@@ -5,7 +5,7 @@ Repositório de reprodutibilidade do projeto final de **Métodos de Computação
 **Autores:** Gabriel Medeia de Campos e Enzo Pampana Garofalo, Engenharia de Software, PUC-Campinas.
 
 - Artigo (versão final, v4): [`artigo_PT_v4.docx`](artigo_PT_v4.docx) (português) e [`artigo_EN_v4.docx`](artigo_EN_v4.docx) (inglês)
-- Vídeo da equipe (YouTube, não listado): https://youtu.be/gsL7erAfPZ0
+- Vídeo da equipe (YouTube, não listado): https://youtu.be/RDcPW6B7rpc
 
 ---
 
