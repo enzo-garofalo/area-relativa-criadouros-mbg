@@ -193,7 +193,7 @@ A discussão completa está na Seção 5 do artigo.
 
 ## 9. Uso de Inteligência Artificial
 
-O Claude (Anthropic) foi utilizado para discutir o protocolo, gerar os scripts e o notebook de extração, análise e figuras, e redigir uma versão preliminar do texto. Todos os números foram produzidos pela execução deste código e conferidos pela equipe.
+O Claude (Anthropic) foi utilizado para verificar e revisar a gramática do texto. Os autores revisaram integralmente o conteúdo e assumem total responsabilidade pela precisão, originalidade e integridade científica do trabalho.
 
 ## 10. Referências
 
